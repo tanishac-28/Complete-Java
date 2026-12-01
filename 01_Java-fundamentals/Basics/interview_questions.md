@@ -1,5 +1,4 @@
-||  JDK vs JRE vs JVM — Interview Questions ||
-
+## JVM JDK JRE
 Q1. What is the difference between JDK, JRE and JVM?
 
 Answer:
