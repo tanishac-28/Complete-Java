@@ -26,7 +26,7 @@ Folder Structure
 ├── README.md
 ├── theory.md
 ├── interview_questions.md
-└── practicals/
+└── Questions/
     ├── ArrayDeclaration.java
     ├── ArrayAccess.java
     ├── ArrayTraversal.java
