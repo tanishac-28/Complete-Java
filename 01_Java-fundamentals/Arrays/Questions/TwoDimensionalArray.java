@@ -9,6 +9,7 @@ public class TwoDimensionalArray {
         };
 
         // Traversing the 2D array
+        
         System.out.println("Matrix Elements:");
 
         for (int i = 0; i < matrix.length; i++) {
