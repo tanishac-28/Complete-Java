@@ -46,8 +46,3 @@ This section covers all important Java operators, their usage, practical impleme
 - Perform bitwise and shift operations.
 - Apply operators in Java programming problems.
 
-## Progress
-
-- [x] Theory completed
-- [x] Interview questions completed
-- [x] Practical programs
