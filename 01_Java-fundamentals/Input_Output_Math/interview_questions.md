@@ -885,4 +885,172 @@ Possible approaches include:
 ### Q64. What is the difference between Math and StrictMath?
 
 - Both provide mathematical operations.
-- Math may use platform-specific optimized implemen
+- Math may use platform-specific optimized implementations.
+- StrictMath is designed to provide reproducible results for specified mathematical operations across platforms.
+- StrictMath can be useful when consistent results are more important than platform-specific optimization.
+
+### Q65. Why does Math.sqrt() return double instead of int?
+
+Square roots are not always whole numbers.
+
+For example, the square root of 2 is approximately 1.41421356.
+
+Returning double allows Java to represent fractional results.
+
+### Q66. How can you generate a random integer between 1 and 100?
+
+Using Math.random():
+
+```java
+int number = (int) (Math.random() * 100) + 1;
+
+System.out.println(number);
+```
+
+Using Random:
+
+```java
+Random random = new Random();
+
+int number = random.nextInt(100) + 1;
+
+System.out.println(number);
+```
+
+Both approaches generate integers from 1 to 100, inclusive.
+
+### Q67. What is the difference between System.out and System.err?
+
+| System.out | System.err |
+|---|---|
+| Standard output stream | Standard error stream |
+| Used for normal output | Used for error messages |
+| Type is PrintStream | Type is PrintStream |
+| Can be redirected | Can be redirected separately |
+
+Important: When standard output and standard error are redirected or captured separately, their observed ordering may differ.
+
+### Q68. Does printf() width specify the maximum length of output?
+
+No.
+
+The width in a format specifier represents the minimum field width, not the maximum length.
+
+Example:
+
+```java
+System.out.printf("%5d%n", 25);
+System.out.printf("%5d%n", 123456);
+```
+
+Output:
+
+```text
+   25
+123456
+```
+
+The second value exceeds the specified width and is printed completely.
+
+### Q69. How would you handle invalid input in a production-level Java application?
+
+A robust input-handling approach should:
+
+1. Validate input before processing it.
+2. Check whether values are in the expected range.
+3. Handle parsing exceptions.
+4. Provide meaningful error messages.
+5. Avoid terminating the entire application for recoverable input errors.
+6. Keep validation separate from business logic when appropriate.
+
+For example, `hasNextInt()` can check whether the next Scanner token is a valid integer before calling `nextInt()`.
+
+### Q70. What is try-with-resources, and why is it useful in Java I/O?
+
+Try-with-resources automatically closes resources that implement `AutoCloseable`.
+
+Benefits:
+
+- Prevents resource leaks.
+- Reduces manual cleanup code.
+- Makes resource management safer.
+- Works with resources such as BufferedReader and file streams.
+
+Example:
+
+```java
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class Main {
+    public static void main(String[] args) {
+
+        try (BufferedReader br = new BufferedReader(
+                new FileReader("data.txt"))) {
+
+            System.out.println(br.readLine());
+
+        } catch (IOException e) {
+            System.out.println("Unable to read file.");
+        }
+    }
+}
+```
+
+Important: Do not casually wrap `System.in` in a try-with-resources block if the standard input stream must remain available after the block.
+
+---
+
+## 6. Important Interview Revision Points
+
+1. `System.in` is an InputStream.
+2. `System.out` and `System.err` are PrintStream objects.
+3. Scanner belongs to `java.util`.
+4. BufferedReader belongs to `java.io`.
+5. InputStreamReader converts bytes into characters.
+6. `next()` reads a token, while `nextLine()` reads the remaining current line.
+7. `nextInt()` does not consume the remaining line separator.
+8. BufferedReader often performs better than Scanner for large input.
+9. `Integer.parseInt()` converts a String into an integer.
+10. `readLine()` returns null at the end of the stream.
+11. `Math` belongs to `java.lang`.
+12. Math methods are static.
+13. `Math.sqrt()` returns double.
+14. `Math.pow()` returns double.
+15. `Math.round(double)` returns long.
+16. `Math.round(float)` returns int.
+17. `Math.floor()` moves toward negative infinity.
+18. `Math.ceil()` moves toward positive infinity.
+19. `Math.random()` returns a value in the range [0.0, 1.0).
+20. Trigonometric methods use radians.
+21. `Math.sqrt()` of a negative value returns NaN.
+22. `Math.abs(Integer.MIN_VALUE)` demonstrates integer overflow.
+23. Floating-point values can have precision errors.
+24. BigDecimal is useful for precise decimal calculations.
+25. SecureRandom should be used for security-sensitive random values.
+
+---
+
+## 7. Interview Preparation Checklist
+
+- [ ] Explain the three standard I/O streams.
+- [ ] Explain Scanner and its commonly used methods.
+- [ ] Explain the next() and nextLine() difference.
+- [ ] Understand the nextInt() and nextLine() problem.
+- [ ] Explain BufferedReader and InputStreamReader.
+- [ ] Compare Scanner and BufferedReader.
+- [ ] Understand byte streams and character streams.
+- [ ] Explain exception handling in input/output.
+- [ ] Understand printf() and format specifiers.
+- [ ] Explain Math class methods and constants.
+- [ ] Understand round(), floor(), ceil(), and rint().
+- [ ] Explain random number generation.
+- [ ] Understand floating-point precision.
+- [ ] Explain BigDecimal and its use cases.
+- [ ] Practice tricky output-based questions.
+- [ ] Understand resource management and try-with-resources.
+
+---
+
+# End of Java Input/Output & Math Interview Questions
