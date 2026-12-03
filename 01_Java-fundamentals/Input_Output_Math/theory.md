@@ -1004,4 +1004,819 @@ System.out.println(Math.E);
 
 **Output:**
 
-```te
+```text
+2.718281828459045
+```
+
+### Important Points
+
+- Both constants are `public static final double`.
+- They cannot be reassigned.
+- They can be accessed directly using the class name.
+
+---
+
+## 16. Absolute Value, Maximum, and Minimum
+
+The Math class provides methods to perform common mathematical operations.
+
+### 16.1 Math.abs()
+
+Returns the absolute value of a number.
+
+The absolute value represents the non-negative magnitude of a number.
+
+**Example:**
+
+```java
+System.out.println(Math.abs(-10));
+System.out.println(Math.abs(25));
+```
+
+**Output:**
+
+```text
+10
+25
+```
+
+### 16.2 Math.max()
+
+Returns the greater of two values.
+
+**Example:**
+
+```java
+System.out.println(Math.max(10, 20));
+```
+
+**Output:**
+
+```text
+20
+```
+
+### 16.3 Math.min()
+
+Returns the smaller of two values.
+
+**Example:**
+
+```java
+System.out.println(Math.min(10, 20));
+```
+
+**Output:**
+
+```text
+10
+```
+
+---
+
+## 17. Square Root, Cube Root, and Power
+
+### 17.1 Math.sqrt()
+
+Returns the square root of a number.
+
+**Example:**
+
+```java
+System.out.println(Math.sqrt(64));
+```
+
+**Output:**
+
+```text
+8.0
+```
+
+### 17.2 Math.cbrt()
+
+Returns the cube root of a number.
+
+**Example:**
+
+```java
+System.out.println(Math.cbrt(27));
+```
+
+**Output:**
+
+```text
+3.0
+```
+
+### 17.3 Math.pow()
+
+Returns the value of the first argument raised to the power of the second argument.
+
+**Syntax:**
+
+```java
+Math.pow(base, exponent);
+```
+
+**Example:**
+
+```java
+System.out.println(Math.pow(2, 3));
+System.out.println(Math.pow(5, 2));
+```
+
+**Output:**
+
+```text
+8.0
+25.0
+```
+
+### Important Points
+
+- `Math.sqrt()` returns a double.
+- `Math.cbrt()` returns a double.
+- `Math.pow()` returns a double.
+- `Math.sqrt()` of a negative number returns `NaN`.
+- `Math.cbrt()` can handle negative values.
+
+---
+
+## 18. Rounding Methods
+
+Java provides different methods for rounding and adjusting decimal values.
+
+### 18.1 Math.round()
+
+Rounds a number to the nearest integer value.
+
+**Example:**
+
+```java
+System.out.println(Math.round(10.4));
+System.out.println(Math.round(10.5));
+System.out.println(Math.round(10.8));
+```
+
+**Output:**
+
+```text
+10
+11
+11
+```
+
+### Important Return Types
+
+| Method | Return Type |
+|---|---|
+| `Math.round(float)` | int |
+| `Math.round(double)` | long |
+
+### Negative Number Example
+
+```java
+System.out.println(Math.round(-10.5));
+```
+
+**Output:**
+
+```text
+-10
+```
+
+Java's rounding behavior is equivalent to applying `floor(value + 0.5)`.
+
+### 18.2 Math.floor()
+
+Returns the greatest integer-valued double that is less than or equal to the given number.
+
+**Example:**
+
+```java
+System.out.println(Math.floor(10.9));
+System.out.println(Math.floor(-10.2));
+```
+
+**Output:**
+
+```text
+10.0
+-11.0
+```
+
+### 18.3 Math.ceil()
+
+Returns the smallest integer-valued double that is greater than or equal to the given number.
+
+**Example:**
+
+```java
+System.out.println(Math.ceil(10.1));
+System.out.println(Math.ceil(-10.2));
+```
+
+**Output:**
+
+```text
+11.0
+-10.0
+```
+
+### 18.4 Math.rint()
+
+Returns the closest integer-valued double.
+
+When the value is exactly halfway between two integers, it chooses the even integer.
+
+**Example:**
+
+```java
+System.out.println(Math.rint(10.5));
+System.out.println(Math.rint(11.5));
+```
+
+**Output:**
+
+```text
+10.0
+12.0
+```
+
+### Difference Between Rounding Methods
+
+| Method | Behavior |
+|---|---|
+| `round()` | Rounds using floor(value + 0.5) |
+| `floor()` | Moves toward negative infinity |
+| `ceil()` | Moves toward positive infinity |
+| `rint()` | Rounds to nearest integer-valued double, ties to even |
+
+---
+
+## 19. Trigonometric Methods
+
+The Math class provides trigonometric methods.
+
+Common methods include:
+
+- `Math.sin()`
+- `Math.cos()`
+- `Math.tan()`
+
+**Important:** These methods take angles in radians, not degrees.
+
+### 19.1 Math.sin()
+
+Returns the sine of an angle.
+
+**Example:**
+
+```java
+System.out.println(Math.sin(0));
+```
+
+**Output:**
+
+```text
+0.0
+```
+
+### 19.2 Math.cos()
+
+Returns the cosine of an angle.
+
+**Example:**
+
+```java
+System.out.println(Math.cos(0));
+```
+
+**Output:**
+
+```text
+1.0
+```
+
+### 19.3 Math.tan()
+
+Returns the tangent of an angle.
+
+**Example:**
+
+```java
+System.out.println(Math.tan(0));
+```
+
+**Output:**
+
+```text
+0.0
+```
+
+### 19.4 Converting Degrees and Radians
+
+Java provides two conversion methods.
+
+**Math.toRadians()**
+
+Converts degrees into radians.
+
+**Math.toDegrees()**
+
+Converts radians into degrees.
+
+**Example:**
+
+```java
+System.out.println(Math.toRadians(180));
+System.out.println(Math.toDegrees(Math.PI));
+```
+
+**Output:**
+
+```text
+3.141592653589793
+180.0
+```
+
+---
+
+## 20. Logarithmic Methods
+
+The Math class provides logarithmic operations.
+
+### 20.1 Math.log()
+
+Returns the natural logarithm of a number, using base e.
+
+**Example:**
+
+```java
+System.out.println(Math.log(Math.E));
+```
+
+**Output:**
+
+```text
+1.0
+```
+
+### 20.2 Math.log10()
+
+Returns the logarithm of a number using base 10.
+
+**Example:**
+
+```java
+System.out.println(Math.log10(100));
+```
+
+**Output:**
+
+```text
+2.0
+```
+
+### Important Points
+
+- `Math.log(x)` calculates logarithm with base e.
+- `Math.log10(x)` calculates logarithm with base 10.
+- `Math.log(0)` returns negative infinity.
+- `Math.log()` of a negative number returns `NaN`.
+
+---
+
+## 21. Random Numbers in Java
+
+Java provides multiple ways to generate random numbers.
+
+### 21.1 Math.random()
+
+`Math.random()` returns a pseudorandom double value in the range:
+
+```text
+0.0 <= value < 1.0
+```
+
+**Example:**
+
+```java
+double number = Math.random();
+
+System.out.println(number);
+```
+
+**Possible Output:**
+
+```text
+0.735821
+```
+
+The output changes between executions.
+
+### Generating Random Integers from 1 to 100
+
+**Example:**
+
+```java
+int number = (int) (Math.random() * 100) + 1;
+
+System.out.println(number);
+```
+
+**Possible Output:**
+
+```text
+47
+```
+
+### 21.2 Random Class
+
+The `Random` class belongs to the `java.util` package.
+
+It provides methods for generating pseudorandom values.
+
+**Example:**
+
+```java
+import java.util.Random;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Random random = new Random();
+
+        int number = random.nextInt(100);
+
+        System.out.println(number);
+    }
+}
+```
+
+**Possible Output:**
+
+```text
+73
+```
+
+`nextInt(100)` generates an integer from 0 to 99.
+
+### Generating Random Integers from 1 to 100
+
+```java
+import java.util.Random;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Random random = new Random();
+
+        int number = random.nextInt(100) + 1;
+
+        System.out.println(number);
+    }
+}
+```
+
+**Possible Output:**
+
+```text
+42
+```
+
+### 21.3 SecureRandom
+
+`SecureRandom` belongs to the `java.security` package.
+
+It is designed for cryptographically strong random values.
+
+**Example:**
+
+```java
+import java.security.SecureRandom;
+
+public class Main {
+    public static void main(String[] args) {
+
+        SecureRandom random = new SecureRandom();
+
+        int number = random.nextInt(100);
+
+        System.out.println(number);
+    }
+}
+```
+
+**Possible Output:**
+
+```text
+68
+```
+
+### Difference Between Math.random(), Random, and SecureRandom
+
+| Feature | Math.random() | Random | SecureRandom |
+|---|---|---|---|
+| Package | `java.lang` | `java.util` | `java.security` |
+| Output | double | Multiple data types | Multiple data types |
+| Purpose | Basic random values | General pseudorandom values | Cryptographically strong random values |
+| Security | Not suitable for security | Not suitable for security | Designed for security-sensitive use |
+
+---
+
+## 22. Integer Division and Floating-Point Division
+
+Java performs division differently depending on the data types of the operands.
+
+### Integer Division
+
+When both operands are integers, the result is an integer.
+
+The fractional part is discarded, and the result is truncated toward zero.
+
+**Example:**
+
+```java
+int result = 10 / 3;
+
+System.out.println(result);
+```
+
+**Output:**
+
+```text
+3
+```
+
+### Floating-Point Division
+
+When at least one operand is a floating-point value, the division produces a floating-point result.
+
+**Example:**
+
+```java
+double result = 10.0 / 3;
+
+System.out.println(result);
+```
+
+**Output:**
+
+```text
+3.3333333333333335
+```
+
+### Important Points
+
+- `10 / 3` produces `3`.
+- `10.0 / 3` produces a double result.
+- Integer division truncates toward zero.
+- The remainder operator `%` returns the remainder.
+
+---
+
+## 23. Floating-Point Precision
+
+Java uses floating-point representations for `float` and `double`.
+
+Some decimal values cannot be represented exactly in binary floating-point format.
+
+### Example
+
+```java
+double result = 0.1 + 0.2;
+
+System.out.println(result);
+```
+
+**Possible Output:**
+
+```text
+0.30000000000000004
+```
+
+### Why Does This Happen?
+
+- Computers represent floating-point values using binary fractions.
+- Some decimal fractions have no exact finite binary representation.
+- Small precision differences can appear during calculations.
+
+### Important Points
+
+- `float` uses 32-bit floating-point representation.
+- `double` uses 64-bit floating-point representation.
+- `double` generally provides more precision than `float`.
+- Do not compare floating-point results using exact equality when rounding errors are possible.
+- Use an appropriate tolerance when comparing approximate values.
+
+### Example: Comparing Floating-Point Values
+
+```java
+double a = 0.1 + 0.2;
+double b = 0.3;
+
+double tolerance = 0.000001;
+
+if (Math.abs(a - b) < tolerance) {
+    System.out.println("Approximately equal");
+}
+```
+
+**Output:**
+
+```text
+Approximately equal
+```
+
+---
+
+## 24. BigDecimal for Precise Decimal Calculations
+
+`BigDecimal` belongs to the `java.math` package.
+
+It is used when decimal precision is important, such as financial calculations.
+
+### Example
+
+```java
+import java.math.BigDecimal;
+
+public class Main {
+    public static void main(String[] args) {
+
+        BigDecimal a = new BigDecimal("0.1");
+        BigDecimal b = new BigDecimal("0.2");
+
+        BigDecimal result = a.add(b);
+
+        System.out.println(result);
+    }
+}
+```
+
+**Output:**
+
+```text
+0.3
+```
+
+### Important Points
+
+- BigDecimal supports arbitrary-precision decimal arithmetic.
+- It is useful for financial calculations.
+- Prefer constructing BigDecimal from a String or using `BigDecimal.valueOf()`.
+- Avoid `new BigDecimal(double)` when exact decimal representation is required.
+- BigDecimal is immutable.
+
+---
+
+## 25. Important Edge Cases in the Math Class
+
+Some mathematical operations produce special results.
+
+### 25.1 Square Root of a Negative Number
+
+```java
+System.out.println(Math.sqrt(-4));
+```
+
+**Output:**
+
+```text
+NaN
+```
+
+### 25.2 Logarithm of Zero
+
+```java
+System.out.println(Math.log(0));
+```
+
+**Output:**
+
+```text
+-Infinity
+```
+
+### 25.3 Absolute Value of Integer.MIN_VALUE
+
+```java
+System.out.println(Math.abs(Integer.MIN_VALUE));
+```
+
+**Output:**
+
+```text
+-2147483648
+```
+
+**Explanation:**
+
+- The minimum integer value is `-2147483648`.
+- Its positive counterpart cannot be represented by the `int` data type.
+- Therefore, the result overflows and remains negative.
+
+### 25.4 Trigonometric Precision
+
+```java
+System.out.println(Math.cos(Math.PI / 2));
+```
+
+**Possible Output:**
+
+```text
+6.123233995736766E-17
+```
+
+Mathematically, the expected value is zero. However, floating-point precision can produce a very small nonzero result.
+
+---
+
+## 26. Important Math Class Methods Summary
+
+| Method | Purpose | Return Type |
+|---|---|---|
+| `Math.abs(x)` | Absolute value | Depends on argument type |
+| `Math.max(a, b)` | Maximum value | Depends on argument type |
+| `Math.min(a, b)` | Minimum value | Depends on argument type |
+| `Math.sqrt(x)` | Square root | double |
+| `Math.cbrt(x)` | Cube root | double |
+| `Math.pow(a, b)` | Power | double |
+| `Math.round(x)` | Rounding | int or long |
+| `Math.floor(x)` | Floor value | double |
+| `Math.ceil(x)` | Ceiling value | double |
+| `Math.rint(x)` | Nearest integer-valued double | double |
+| `Math.random()` | Random value from 0.0 inclusive to 1.0 exclusive | double |
+| `Math.sin(x)` | Sine | double |
+| `Math.cos(x)` | Cosine | double |
+| `Math.tan(x)` | Tangent | double |
+| `Math.toRadians(x)` | Degrees to radians | double |
+| `Math.toDegrees(x)` | Radians to degrees | double |
+| `Math.log(x)` | Natural logarithm | double |
+| `Math.log10(x)` | Base-10 logarithm | double |
+
+---
+
+## 27. Best Practices for Input/Output and Math
+
+1. Use Scanner for simple input operations.
+2. Use BufferedReader when efficient line-based input is required.
+3. Use `nextLine()` when the input contains spaces.
+4. Be careful when mixing `nextInt()` and `nextLine()`.
+5. Handle invalid input appropriately.
+6. Use `printf()` when formatted output is required.
+7. Use `%n` for platform-independent line separation in formatted output.
+8. Specify a character encoding when reading text through InputStreamReader.
+9. Close resources when they are no longer needed.
+10. Avoid closing `System.in` if it is needed later.
+11. Use Math methods instead of manually implementing common mathematical operations.
+12. Remember that trigonometric methods use radians.
+13. Be aware of integer overflow and floating-point precision.
+14. Use BigDecimal when exact decimal arithmetic is required.
+15. Use SecureRandom instead of Math.random() or Random for security-sensitive random values.
+
+---
+
+## 28. Summary
+
+Java Input/Output and Math provide essential functionality for reading data, displaying results, and performing mathematical operations.
+
+### Input
+- Scanner
+- BufferedReader
+- InputStreamReader
+- InputStream
+
+### Output
+- System.out
+- System.err
+- print()
+- println()
+- printf()
+
+### Input/Output Concepts
+- Byte streams
+- Character streams
+- Character encoding
+- Exception handling
+- Resource management
+
+### Math Concepts
+- Mathematical constants
+- Absolute value
+- Maximum and minimum
+- Square root and cube root
+- Power
+- Rounding
+- Trigonometry
+- Logarithms
+- Random number generation
+- Floating-point precision
+- BigDecimal
+
+Understanding Input/Output and Math is important for writing interactive Java programs and solving programming problems efficiently.
+
+---
+
+# End of Java Input/Output & Math Theory
