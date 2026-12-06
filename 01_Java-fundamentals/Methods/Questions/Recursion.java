@@ -21,7 +21,6 @@ public class Recursion {
 }
 
 /*
-Expected Output:
-
+Expected Output:-
 Factorial: 120
 */
