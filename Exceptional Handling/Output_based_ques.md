@@ -848,47 +848,806 @@ E
 F
 ```
 
-## Concepts Covered
-- Nested try-catch-finally
-- Exception propagation
-- Matching and non-matching catch blocks
-- Inner finally execution
-- Outer catch execution
-- Outer finally execution
+# Java Exception Handling – Output-Based Questions with Answers
+
+**Total Questions:** 20  
+**Difficulty:** Easy to Advanced
+
+---
+
+# Section 1: Basic Exception Handling
+
+## Question 1: Basic try-catch
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            int result = 10 / 0;
+            System.out.println(result);
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Arithmetic Exception");
+        }
+
+        System.out.println("Program Ended");
+    }
+}
+```
+
+### Expected Output
+
+```text
+Arithmetic Exception
+Program Ended
+```
+
+### Explanation
+
+- `10 / 0` throws an `ArithmeticException`.
+- The remaining statements inside the try block are skipped.
+- The matching catch block handles the exception.
+- Execution continues after the catch block.
+
+---
+
+## Question 2: Code After Exception
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            System.out.println("Start");
+
+            int result = 10 / 0;
+
+            System.out.println("End");
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Exception Handled");
+        }
+    }
+}
+```
+
+### Expected Output
+
+```text
+Start
+Exception Handled
+```
+
+### Explanation
+
+- `"Start"` is printed first.
+- Division by zero throws an exception.
+- `"End"` is skipped because the exception interrupts normal execution.
+- The catch block handles the exception.
+
+---
+
+## Question 3: Multiple Catch Blocks
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            int[] nums = new int[3];
+
+            System.out.println(nums[5]);
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Arithmetic Exception");
+        }
+        catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Array Exception");
+        }
+        catch (Exception e) {
+            System.out.println("General Exception");
+        }
+    }
+}
+```
+
+### Expected Output
+
+```text
+Array Exception
+```
+
+### Explanation
+
+- The array has indexes from `0` to `2`.
+- Accessing index `5` throws `ArrayIndexOutOfBoundsException`.
+- The second catch block handles it.
+- Only one matching catch block executes.
+
+---
+
+## Question 4: Finally Block
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            System.out.println("Inside Try");
+            int result = 10 / 0;
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Inside Catch");
+        }
+        finally {
+            System.out.println("Inside Finally");
+        }
+
+        System.out.println("Program Ended");
+    }
+}
+```
+
+### Expected Output
+
+```text
+Inside Try
+Inside Catch
+Inside Finally
+Program Ended
+```
+
+### Explanation
+
+- The try block starts execution.
+- Division by zero throws an exception.
+- The catch block handles it.
+- The finally block executes after try-catch.
+- Execution continues after finally.
+
+---
+
+## Question 5: Return with Finally
+
+```java
+public class Main {
+
+    static int test() {
+
+        try {
+            return 10;
+        }
+        finally {
+            System.out.println("Finally Executed");
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(test());
+    }
+}
+```
+
+### Expected Output
+
+```text
+Finally Executed
+10
+```
+
+### Explanation
+
+- The try block prepares to return `10`.
+- Before the method actually returns, finally executes.
+- Finally prints its message.
+- The method then returns `10`.
+- Main prints the returned value.
+
+---
+
+# Section 2: Intermediate Exception Handling
+
+## Question 6: NullPointerException
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        String str = null;
+
+        try {
+            System.out.println(str.length());
+        }
+        catch (NullPointerException e) {
+            System.out.println("Null Value Found");
+        }
+
+        System.out.println("Completed");
+    }
+}
+```
+
+### Expected Output
+
+```text
+Null Value Found
+Completed
+```
+
+### Explanation
+
+- `str` contains null.
+- Calling `length()` on a null reference throws `NullPointerException`.
+- The catch block handles it.
+- The program continues normally.
+
+---
+
+## Question 7: Nested Try-Catch
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            System.out.println("Outer Try");
+
+            try {
+                int result = 10 / 0;
+            }
+            catch (ArithmeticException e) {
+                System.out.println("Inner Catch");
+            }
+
+            System.out.println("Outer Try Continued");
+        }
+        catch (Exception e) {
+            System.out.println("Outer Catch");
+        }
+    }
+}
+```
+
+### Expected Output
+
+```text
+Outer Try
+Inner Catch
+Outer Try Continued
+```
+
+### Explanation
+
+- The outer try block begins.
+- The inner try throws `ArithmeticException`.
+- The inner catch handles it.
+- Execution returns to the outer try block.
+- The outer catch does not execute because the exception was already handled.
+
+---
+
+## Question 8: Exception Propagation
+
+```java
+public class Main {
+
+    static void method1() {
+        int result = 10 / 0;
+    }
+
+    static void method2() {
+        method1();
+    }
+
+    public static void main(String[] args) {
+
+        try {
+            method2();
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Exception Handled in Main");
+        }
+    }
+}
+```
+
+### Expected Output
+
+```text
+Exception Handled in Main
+```
+
+### Explanation
+
+- `method1()` generates an ArithmeticException.
+- `method1()` does not handle it.
+- The exception propagates to `method2()`.
+- `method2()` also does not handle it.
+- The exception reaches main.
+- The catch block in main handles it.
+
+---
+
+## Question 9: Throw Keyword
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            throw new ArithmeticException("Invalid Calculation");
+        }
+        catch (ArithmeticException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("Finished");
+    }
+}
+```
+
+### Expected Output
+
+```text
+Invalid Calculation
+Finished
+```
+
+### Explanation
+
+- `throw` explicitly creates and throws an exception.
+- The exception message is `"Invalid Calculation"`.
+- `getMessage()` returns that message.
+- The catch block handles the exception.
+
+---
+
+## Question 10: Exception in Finally
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            System.out.println("Try Block");
+        }
+        finally {
+            System.out.println("Finally Block");
+        }
+
+        System.out.println("End");
+    }
+}
+```
+
+### Expected Output
+
+```text
+Try Block
+Finally Block
+End
+```
+
+### Explanation
+
+- The try block executes normally.
+- Finally executes whether or not an exception occurs.
+- Execution continues after finally.
+
+---
+
+# Section 3: Advanced Exception Handling
+
+## Question 11: Parent and Child Exception
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            throw new NullPointerException();
+        }
+        catch (RuntimeException e) {
+            System.out.println("Runtime Exception");
+        }
+        catch (Exception e) {
+            System.out.println("General Exception");
+        }
+    }
+}
+```
+
+### Expected Output
+
+```text
+Runtime Exception
+```
+
+### Explanation
+
+- `NullPointerException` is a subclass of `RuntimeException`.
+- The first compatible catch block handles it.
+- The general Exception catch block is skipped.
+
+---
+
+## Question 12: Catch Block Order
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            int result = 10 / 0;
+        }
+        catch (Exception e) {
+            System.out.println("Exception");
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Arithmetic Exception");
+        }
+    }
+}
+```
+
+### Expected Result
+
+```text
+Compilation Error
+```
+
+### Explanation
+
+- `ArithmeticException` is a subclass of `Exception`.
+- The first catch block already catches all Exception types, including ArithmeticException.
+- The second catch block becomes unreachable.
+- Java does not allow a child exception catch block after its parent catch block.
+
+**Rule:** Always write specific catch blocks before general catch blocks.
+
+---
+
+## Question 13: Return in Try and Finally
+
+```java
+public class Main {
+
+    static int test() {
+
+        try {
+            return 10;
+        }
+        finally {
+            return 20;
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(test());
+    }
+}
+```
+
+### Expected Output
+
+```text
+20
+```
+
+### Explanation
+
+- The try block prepares to return `10`.
+- The finally block executes before the method returns.
+- Finally also contains a return statement.
+- Its return value overrides the pending return from try.
+
+**Important:** Returning from finally is bad practice because it can hide exceptions and overwrite earlier return values.
+
+---
+
+## Question 14: ClassCastException
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            Object obj = "Java";
+
+            Integer num = (Integer) obj;
+
+            System.out.println(num);
+        }
+        catch (ClassCastException e) {
+            System.out.println("Invalid Type Casting");
+        }
+    }
+}
+```
+
+### Expected Output
+
+```text
+Invalid Type Casting
+```
+
+### Explanation
+
+- `obj` refers to a String object.
+- The program attempts to cast it into Integer.
+- This invalid cast throws `ClassCastException`.
+- The catch block handles it.
+
+---
+
+## Question 15: Exception in Method
+
+```java
+public class Main {
+
+    static void display() {
+        try {
+            int[] nums = {10, 20, 30};
+
+            System.out.println(nums[5]);
+        }
+        catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Invalid Index");
+        }
+        finally {
+            System.out.println("Display Completed");
+        }
+    }
+
+    public static void main(String[] args) {
+        display();
+        System.out.println("Main Completed");
+    }
+}
+```
+
+### Expected Output
+
+```text
+Invalid Index
+Display Completed
+Main Completed
+```
+
+### Explanation
+
+- The array contains three elements.
+- Index `5` is invalid.
+- The catch block handles the exception.
+- Finally executes.
+- Control returns to main.
+- The final statement executes.
+
+---
+
+# Section 4: Tricky Output Questions
+
+## Question 16: Finally with Exception
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            throw new ArithmeticException();
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Caught");
+            return;
+        }
+        finally {
+            System.out.println("Finally");
+        }
+    }
+}
+```
+
+### Expected Output
+
+```text
+Caught
+Finally
+```
+
+### Explanation
+
+- The exception is thrown.
+- The catch block handles it.
+- The return statement starts method termination.
+- Before the method exits, finally executes.
+- Finally prints its message.
+
+---
+
+## Question 17: Unreachable Code
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            throw new RuntimeException();
+            // System.out.println("After Throw");
+        }
+        catch (RuntimeException e) {
+            System.out.println("Handled");
+        }
+    }
+}
+```
+
+### Expected Result
+
+```text
+Handled
+```
+
+### Explanation
+
+- The RuntimeException is explicitly thrown.
+- The catch block handles it.
+- The program prints `"Handled"`.
+
+**If the commented statement is uncommented:**
+
+```java
+throw new RuntimeException();
+System.out.println("After Throw");
+```
+
+The program produces a compilation error because the print statement is unreachable.
+
+---
+
+## Question 18: Multiple Exceptions
+
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            String str = null;
+            System.out.println(str.length());
+
+            int result = 10 / 0;
+        }
+        catch (NullPointerException e) {
+            System.out.println("Null Pointer");
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Arithmetic");
+        }
+    }
+}
+```
+
+### Expected Output
+
+```text
+Null Pointer
+```
+
+### Explanation
+
+- `str.length()` executes first.
+- Since str is null, it throws NullPointerException.
+- The remaining statements in the try block are skipped.
+- Therefore, division by zero is never executed.
+- The NullPointerException catch block handles the error.
+
+---
+
+## Question 19: Try-Catch-Finally with Return
+
+```java
+public class Main {
+
+    static String test() {
+
+        try {
+            return "Try";
+        }
+        catch (Exception e) {
+            return "Catch";
+        }
+        finally {
+            System.out.println("Finally");
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(test());
+    }
+}
+```
+
+### Expected Output
+
+```text
+Finally
+Try
+```
+
+### Explanation
+
+- The try block prepares to return `"Try"`.
+- No exception occurs, so catch is skipped.
+- Finally executes before the method returns.
+- The method returns `"Try"`.
+- Main prints the returned value.
+
+---
+
+## Question 20: Try-with-Resources
+
+```java
+class MyResource implements AutoCloseable {
+
+    public void use() {
+        System.out.println("Resource Used");
+    }
+
+    public void close() {
+        System.out.println("Resource Closed");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        try (MyResource resource = new MyResource()) {
+            resource.use();
+
+            int result = 10 / 0;
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Exception Handled");
+        }
+
+        System.out.println("Program Ended");
+    }
+}
+```
+
+### Expected Output
+
+```text
+Resource Used
+Resource Closed
+Exception Handled
+Program Ended
+```
+
+### Explanation
+
+- The resource is created.
+- `use()` prints `"Resource Used"`.
+- Division by zero throws ArithmeticException.
+- Before entering catch, Java automatically calls `close()`.
+- The catch block handles ArithmeticException.
+- The program continues after try-catch.
 
 ---
 
 # Important Concepts to Remember
 
-| Concept | Description |
-|---|---|
-| try | Contains code that may generate an exception. |
-| catch | Handles a matching exception. |
-| finally | Executes during normal and exceptional completion, barring abnormal JVM termination. |
-| throw | Explicitly throws an exception. |
-| throws | Declares exceptions that a method may propagate. |
-| Exception Propagation | Transfers an exception to the calling method when not handled locally. |
-| Multiple Catch | Uses multiple catch blocks for different exception types. |
-| Nested Try | Places one try block inside another try block. |
+1. Code after an exception inside try is skipped.
+2. Only the first matching catch block executes.
+3. Specific catch blocks must come before general catch blocks.
+4. Finally normally executes whether an exception occurs or not.
+5. Finally executes before a pending return from try or catch.
+6. A return statement in finally can override an earlier return.
+7. Unhandled exceptions propagate up the call stack.
+8. `throw` explicitly throws an exception.
+9. `try-with-resources` automatically closes AutoCloseable resources.
+10. Unreachable code causes a compilation error.
 
 ---
 
-# Practice Instructions
-
-1. Read the problem statement carefully.
-2. Dry-run the code step by step.
-3. Identify the exception type.
-4. Track the execution order of try, catch, and finally.
-5. Write the expected output before running the program.
-6. Execute the program in VS Code and verify your answer.
-
----
-
-# Important Notes
-
-- After an exception occurs inside try, the remaining statements in that try block are skipped.
-- Only a matching catch block handles an exception.
-- Finally normally executes whether an exception occurs or not.
-- An exception inside a catch block needs its own handling or propagates to the caller.
-- A return statement in finally can override a pending return value. Avoid this practice in production code.
-- Runtime exception stack traces and line numbers depend on the execution environment.
+# End of Output-Based Questions
