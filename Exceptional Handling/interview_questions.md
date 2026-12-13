@@ -4766,4 +4766,882 @@ A good exception-handling design makes software predictable, maintainable, secur
 
 ---
 
-# Exception Handling Interview Answers Completed
+## Advanced Interview Preparation
+
+This document contains topic-wise Java Exception Handling interview questions with answers, explanations, and code examples.
+
+---
+
+# 1. throw vs throws
+
+### Q1. What is the difference between throw and throws?
+
+**Answer:**
+
+- `throw` is used to explicitly throw an exception object.
+- `throws` is used to declare exceptions in a method or constructor signature.
+
+| throw | throws |
+|---|---|
+| Explicitly throws an exception | Declares possible exceptions |
+| Used inside method or block | Used in method or constructor declaration |
+| Followed by exception object | Followed by exception class names |
+| Throws one exception object at a time | Can declare multiple exception types |
+
+### Q2. Can we use throw and throws together?
+
+**Answer:**
+
+Yes. `throw` can explicitly throw an exception, while `throws` declares that the method may propagate that exception.
+
+```java
+static void checkAge(int age) throws Exception {
+
+    if (age < 18) {
+        throw new Exception("Not eligible");
+    }
+}
+```
+
+### Q3. Can we use multiple exceptions with throws?
+
+**Answer:**
+
+Yes. Multiple exception types can be declared using commas.
+
+```java
+void readData() throws IOException, SQLException {
+}
+```
+
+### Q4. Can we use throws with unchecked exceptions?
+
+**Answer:**
+
+Yes. Java allows unchecked exceptions to be declared using `throws`, although it is not mandatory.
+
+### Q5. Does throws handle an exception?
+
+**Answer:**
+
+No. `throws` only declares possible exceptions. It does not handle them.
+
+### Q6. What happens if a checked exception is thrown but not caught or declared?
+
+**Answer:**
+
+The compiler reports an error because checked exceptions must be caught or declared.
+
+### Q7. Can throw be used without throws?
+
+**Answer:**
+
+Yes. An unchecked exception can be thrown without declaring it using `throws`.
+
+```java
+throw new ArithmeticException("Invalid calculation");
+```
+
+### Q8. Can a method declare multiple exceptions using throws?
+
+**Answer:**
+
+Yes.
+
+```java
+void process() throws IOException, SQLException {
+}
+```
+
+### Q9. Can we throw a custom exception using throw?
+
+**Answer:**
+
+Yes. Custom exceptions can be thrown using the `throw` keyword.
+
+### Q10. What is the main purpose of throws?
+
+**Answer:**
+
+It informs the caller about exceptions that a method or constructor may propagate and transfers the responsibility of handling checked exceptions to the caller.
+
+---
+
+# 2. Advanced Exception Propagation
+
+### Q11. What is exception propagation?
+
+**Answer:**
+
+Exception propagation is the process through which an exception moves from the method where it occurs to its calling methods until a matching catch block handles it.
+
+### Q12. How does exception propagation work?
+
+**Answer:**
+
+1. An exception occurs inside a method.
+2. Java searches for a matching catch block.
+3. If no matching catch exists, the method terminates abnormally.
+4. The exception moves to the caller.
+5. This continues until a matching handler is found or the exception remains uncaught.
+
+### Q13. Does exception propagation work for checked exceptions?
+
+**Answer:**
+
+Yes, but checked exceptions must be caught or declared using `throws` at each relevant method boundary.
+
+### Q14. Does exception propagation work for unchecked exceptions?
+
+**Answer:**
+
+Yes. Unchecked exceptions can propagate without mandatory catch or throws declarations.
+
+### Q15. Can constructors throw exceptions?
+
+**Answer:**
+
+Yes. Constructors can declare checked exceptions using `throws`.
+
+### Q16. What happens if no catch block handles an exception?
+
+**Answer:**
+
+The exception remains uncaught. The current thread terminates after the JVM invokes the applicable uncaught exception handling mechanism.
+
+### Q17. Does finally execute during exception propagation?
+
+**Answer:**
+
+Yes. Under normal JVM execution, the `finally` block executes while control leaves a try/catch structure, including when an exception propagates.
+
+### Q18. Can exception propagation stop?
+
+**Answer:**
+
+Yes. Propagation stops when a matching catch block handles the exception.
+
+### Q19. Can an exception propagate from a child method to a parent method?
+
+**Answer:**
+
+Yes. If the child method does not handle the exception, it can propagate to its caller.
+
+### Q20. What is the difference between exception propagation and exception handling?
+
+**Answer:**
+
+- Exception propagation moves an exception through the call stack.
+- Exception handling processes an exception using mechanisms such as try-catch.
+
+---
+
+# 3. Custom Checked and Unchecked Exceptions
+
+### Q21. What is a custom exception?
+
+**Answer:**
+
+A custom exception is a user-defined exception class created to represent application-specific error conditions.
+
+### Q22. How do you create a custom checked exception?
+
+**Answer:**
+
+By extending the `Exception` class.
+
+```java
+class InvalidAgeException extends Exception {
+
+    InvalidAgeException(String message) {
+        super(message);
+    }
+}
+```
+
+### Q23. How do you create a custom unchecked exception?
+
+**Answer:**
+
+By extending the `RuntimeException` class.
+
+```java
+class InvalidBalanceException extends RuntimeException {
+
+    InvalidBalanceException(String message) {
+        super(message);
+    }
+}
+```
+
+### Q24. What is the difference between custom checked and unchecked exceptions?
+
+**Answer:**
+
+| Checked | Unchecked |
+|---|---|
+| Extends Exception | Extends RuntimeException |
+| Must be caught or declared | Catching or declaring is optional |
+| Compiler checks handling | Compiler does not require handling |
+| Often represents recoverable conditions | Often represents programming errors or invalid states |
+
+### Q25. Why do we use super(message) in custom exceptions?
+
+**Answer:**
+
+`super(message)` calls the parent exception constructor and passes the message to it.
+
+This allows the exception's `getMessage()` method to return that message.
+
+### Q26. Can a custom exception have multiple constructors?
+
+**Answer:**
+
+Yes. Custom exception classes can have overloaded constructors.
+
+### Q27. Can we create a custom exception without a message?
+
+**Answer:**
+
+Yes. A custom exception can use a no-argument constructor.
+
+### Q28. Which class should be extended to create a custom unchecked exception?
+
+**Answer:**
+
+`RuntimeException`.
+
+### Q29. Which class should be extended to create a custom checked exception?
+
+**Answer:**
+
+`Exception`.
+
+### Q30. When should we create custom exceptions?
+
+**Answer:**
+
+When an application needs meaningful exception types for specific business rules or application-level failures.
+
+Examples:
+
+- InvalidAgeException
+- InsufficientBalanceException
+- InvalidOrderException
+
+---
+
+# 4. Exception Chaining and Wrapping
+
+### Q31. What is exception chaining?
+
+**Answer:**
+
+Exception chaining connects one exception to another original exception by preserving the original cause.
+
+### Q32. What is exception wrapping?
+
+**Answer:**
+
+Exception wrapping creates a new exception and attaches an existing exception as its cause.
+
+### Q33. Why is exception chaining useful?
+
+**Answer:**
+
+It preserves the original failure information while allowing an application to expose a more meaningful exception.
+
+### Q34. What is getCause()?
+
+**Answer:**
+
+`getCause()` returns the original cause of an exception.
+
+Its return type is `Throwable`.
+
+### Q35. What is the difference between getCause() and getMessage()?
+
+**Answer:**
+
+| getCause() | getMessage() |
+|---|---|
+| Returns the original cause | Returns the exception message |
+| Return type is Throwable | Return type is String |
+| Used in exception chaining | Used to retrieve error messages |
+
+### Q36. How can we wrap an exception?
+
+**Answer:**
+
+By passing the original exception as the cause to a new exception constructor.
+
+```java
+catch (NumberFormatException e) {
+    throw new IllegalArgumentException("Invalid input", e);
+}
+```
+
+### Q37. Which exception is the wrapper in the above example?
+
+**Answer:**
+
+`IllegalArgumentException` is the wrapper exception.
+
+`NumberFormatException` is the original cause.
+
+### Q38. Can an exception have a cause?
+
+**Answer:**
+
+Yes. Throwable supports cause information.
+
+### Q39. What is initCause()?
+
+**Answer:**
+
+`initCause()` sets the cause of an exception when its cause has not already been initialized and the exception permits it.
+
+### Q40. What is the difference between exception chaining and suppressed exceptions?
+
+**Answer:**
+
+- Exception chaining represents the cause of an exception.
+- Suppressed exceptions represent additional exceptions that occurred while another exception was already being propagated, commonly during resource closing.
+
+---
+
+# 5. try-with-resources
+
+### Q41. What is try-with-resources?
+
+**Answer:**
+
+Try-with-resources is a Java feature that automatically closes resources after the try block finishes.
+
+### Q42. In which Java version was try-with-resources introduced?
+
+**Answer:**
+
+Java 7.
+
+### Q43. Which interface must a resource implement to work with try-with-resources?
+
+**Answer:**
+
+The resource must implement `AutoCloseable` or an interface/class that inherits its resource-closing contract, such as `Closeable`.
+
+### Q44. What is the main advantage of try-with-resources?
+
+**Answer:**
+
+It automatically closes resources and reduces resource leaks and boilerplate cleanup code.
+
+### Q45. Can we declare multiple resources in try-with-resources?
+
+**Answer:**
+
+Yes. Multiple resources can be declared using semicolons.
+
+```java
+try (
+    FileReader reader = new FileReader("input.txt");
+    BufferedReader br = new BufferedReader(reader)
+) {
+    System.out.println(br.readLine());
+}
+```
+
+### Q46. In which order are multiple resources closed?
+
+**Answer:**
+
+Resources are closed in reverse order of declaration.
+
+This follows the Last In, First Out (LIFO) principle.
+
+### Q47. Does try-with-resources close resources if an exception occurs?
+
+**Answer:**
+
+Yes. Resources are automatically closed even if an exception occurs inside the try block.
+
+### Q48. Can we use catch and finally with try-with-resources?
+
+**Answer:**
+
+Yes. A try-with-resources statement can be followed by catch and finally blocks.
+
+### Q49. What is the Java 9 improvement in try-with-resources?
+
+**Answer:**
+
+Java 9 allows an existing final or effectively final resource variable to be referenced directly inside try-with-resources.
+
+### Q50. Is try-with-resources better than traditional finally-based resource closing?
+
+**Answer:**
+
+For resources implementing AutoCloseable, try-with-resources is generally preferred because it handles automatic closing and suppressed exceptions correctly.
+
+---
+
+# 6. AutoCloseable vs Closeable
+
+### Q51. What is AutoCloseable?
+
+**Answer:**
+
+AutoCloseable is an interface in the `java.lang` package that allows resources to be automatically closed through try-with-resources.
+
+### Q52. What is Closeable?
+
+**Answer:**
+
+Closeable is an interface in the `java.io` package that extends AutoCloseable and is mainly used for I/O resources.
+
+### Q53. What is the difference between AutoCloseable and Closeable?
+
+**Answer:**
+
+| AutoCloseable | Closeable |
+|---|---|
+| java.lang package | java.io package |
+| Introduced in Java 7 | Available since Java 5 |
+| close() declares Exception | close() declares IOException |
+| General resource management | Mainly I/O resource management |
+
+### Q54. Does Closeable extend AutoCloseable?
+
+**Answer:**
+
+Yes. Closeable extends AutoCloseable.
+
+### Q55. Does every AutoCloseable object implement Closeable?
+
+**Answer:**
+
+No. Every Closeable is an AutoCloseable, but not every AutoCloseable is a Closeable.
+
+### Q56. What is the return type of close()?
+
+**Answer:**
+
+`void`.
+
+### Q57. Can we create our own AutoCloseable class?
+
+**Answer:**
+
+Yes. A custom class can implement AutoCloseable and define its own close() method.
+
+### Q58. Which interface does FileReader implement?
+
+**Answer:**
+
+FileReader implements Closeable, making it usable with try-with-resources.
+
+### Q59. What exception can AutoCloseable.close() declare?
+
+**Answer:**
+
+It can declare `Exception`.
+
+### Q60. What exception does Closeable.close() declare?
+
+**Answer:**
+
+It declares `IOException`.
+
+---
+
+# 7. Suppressed Exceptions
+
+### Q61. What are suppressed exceptions?
+
+**Answer:**
+
+Suppressed exceptions are additional exceptions that occur while another exception is already being propagated.
+
+They commonly occur when closing resources in try-with-resources.
+
+### Q62. When does a suppressed exception occur?
+
+**Answer:**
+
+When the try block throws a primary exception and resource closing also throws another exception, the closing exception becomes suppressed.
+
+### Q63. What is getSuppressed()?
+
+**Answer:**
+
+`getSuppressed()` returns an array containing the suppressed exceptions associated with a Throwable.
+
+### Q64. What is the return type of getSuppressed()?
+
+**Answer:**
+
+`Throwable[]`.
+
+### Q65. What happens if both the try block and close() throw exceptions?
+
+**Answer:**
+
+The try block exception remains the primary exception, while the close() exception is added as a suppressed exception.
+
+### Q66. What happens if the try block succeeds but close() throws an exception?
+
+**Answer:**
+
+The close() exception becomes the primary exception because there is no earlier exception to suppress it against.
+
+### Q67. What is the difference between getCause() and getSuppressed()?
+
+**Answer:**
+
+| getCause() | getSuppressed() |
+|---|---|
+| Returns one cause | Returns an array of suppressed exceptions |
+| Used in exception chaining | Used in resource-cleanup exception handling |
+| Returns Throwable | Returns Throwable[] |
+
+### Q68. Can multiple suppressed exceptions exist?
+
+**Answer:**
+
+Yes. Multiple resources can throw exceptions while being closed, resulting in multiple suppressed exceptions.
+
+### Q69. Are suppressed exceptions automatically printed by printStackTrace()?
+
+**Answer:**
+
+Yes. The standard stack trace output includes suppressed exception information.
+
+### Q70. Why are suppressed exceptions important?
+
+**Answer:**
+
+They preserve cleanup failures without replacing the original exception, making debugging more reliable.
+
+---
+
+# 8. Stack Trace and Debugging
+
+### Q71. What is a stack trace?
+
+**Answer:**
+
+A stack trace is a report showing the sequence of method calls active when an exception occurred.
+
+### Q72. Why is a stack trace useful?
+
+**Answer:**
+
+It helps developers identify:
+
+- Where the exception occurred.
+- Which method caused the problem.
+- The sequence of method calls.
+- The source file and line number.
+
+### Q73. What is printStackTrace()?
+
+**Answer:**
+
+`printStackTrace()` prints the exception details and complete stack trace.
+
+### Q74. What is getMessage()?
+
+**Answer:**
+
+`getMessage()` returns the exception message as a String.
+
+### Q75. What is toString()?
+
+**Answer:**
+
+`toString()` generally returns the exception class name along with its message.
+
+### Q76. What is getStackTrace()?
+
+**Answer:**
+
+`getStackTrace()` returns an array of StackTraceElement objects representing the stack trace.
+
+### Q77. What is the return type of getStackTrace()?
+
+**Answer:**
+
+`StackTraceElement[]`.
+
+### Q78. What is StackTraceElement?
+
+**Answer:**
+
+StackTraceElement is a class that represents an individual stack frame.
+
+It provides information about:
+
+- Class name
+- Method name
+- File name
+- Line number
+
+### Q79. What is the difference between getStackTrace() and printStackTrace()?
+
+**Answer:**
+
+- `getStackTrace()` returns stack trace data as an array.
+- `printStackTrace()` prints the stack trace.
+
+### Q80. What is the difference between getMessage() and toString()?
+
+**Answer:**
+
+- `getMessage()` returns only the exception message.
+- `toString()` generally returns the exception class name and message.
+
+---
+
+# 9. UncaughtExceptionHandler
+
+### Q81. What is UncaughtExceptionHandler?
+
+**Answer:**
+
+UncaughtExceptionHandler is an interface used to handle uncaught exceptions in Java threads.
+
+It allows developers to log or report exceptions that were not handled by a matching catch block.
+
+### Q82. When is UncaughtExceptionHandler invoked?
+
+**Answer:**
+
+It is invoked when a thread is about to terminate because of an uncaught exception.
+
+### Q83. What is the method of UncaughtExceptionHandler?
+
+**Answer:**
+
+```java
+void uncaughtException(Thread t, Throwable e)
+```
+
+### Q84. What are the parameters of uncaughtException()?
+
+**Answer:**
+
+- `Thread t`: The thread where the exception occurred.
+- `Throwable e`: The uncaught exception or error.
+
+### Q85. How do you set a handler for a specific thread?
+
+**Answer:**
+
+Using:
+
+```java
+thread.setUncaughtExceptionHandler(handler);
+```
+
+### Q86. What is the default uncaught exception handler?
+
+**Answer:**
+
+It is a handler that can be configured for threads that do not have their own uncaught exception handler.
+
+It is set using:
+
+```java
+Thread.setDefaultUncaughtExceptionHandler(handler);
+```
+
+### Q87. Is setDefaultUncaughtExceptionHandler() a static method?
+
+**Answer:**
+
+Yes. It is a static method of the Thread class.
+
+### Q88. Which handler gets priority: thread-level or default?
+
+**Answer:**
+
+The thread-level handler gets priority. If no thread-level handler is set, the default handler is used.
+
+### Q89. Can UncaughtExceptionHandler restart a terminated thread?
+
+**Answer:**
+
+No. It is used for reporting and handling the uncaught exception notification. It does not resume the failed thread.
+
+### Q90. What happens if no custom handler is configured?
+
+**Answer:**
+
+The ThreadGroup's uncaught exception handling mechanism is used, and the default behavior generally reports the exception to the standard error stream.
+
+---
+
+# 10. Exception Handling in Method Overriding and Constructors
+
+### Q91. What is the rule for checked exceptions in method overriding?
+
+**Answer:**
+
+An overriding method cannot declare a broader checked exception than the overridden parent method.
+
+### Q92. Can a child method declare the same checked exception as the parent method?
+
+**Answer:**
+
+Yes.
+
+### Q93. Can a child method declare a narrower checked exception?
+
+**Answer:**
+
+Yes. A narrower checked exception is allowed.
+
+### Q94. Can a child method declare a broader checked exception?
+
+**Answer:**
+
+No. It causes a compile-time error.
+
+### Q95. Can a child method declare no checked exception when the parent method declares one?
+
+**Answer:**
+
+Yes. The child method is allowed to declare no checked exception.
+
+### Q96. Can an overriding method declare an unchecked exception?
+
+**Answer:**
+
+Yes. The checked exception restriction does not apply to unchecked exceptions.
+
+### Q97. Can constructors be overridden?
+
+**Answer:**
+
+No. Constructors are not inherited and cannot be overridden.
+
+### Q98. Can constructors be overloaded?
+
+**Answer:**
+
+Yes. A class can have multiple constructors with different parameter lists.
+
+### Q99. Can a constructor declare a checked exception?
+
+**Answer:**
+
+Yes. A constructor can declare checked exceptions using `throws`.
+
+### Q100. What happens if a parent constructor declares a checked exception?
+
+**Answer:**
+
+A child constructor invoking the parent constructor must either handle that exception or declare it using `throws`.
+
+### Q101. Why must super() be the first constructor invocation statement?
+
+**Answer:**
+
+Java requires a constructor to invoke another constructor using `this()` or `super()` before executing its other constructor-body statements.
+
+### Q102. Can we place super() inside a try-catch block in a constructor?
+
+**Answer:**
+
+No. The explicit constructor invocation cannot be placed inside a try-catch block in the constructor body.
+
+### Q103. What happens if a constructor throws an exception?
+
+**Answer:**
+
+Object creation fails, and the object is not successfully constructed.
+
+### Q104. Can a parent constructor throw an unchecked exception?
+
+**Answer:**
+
+Yes. Constructors can throw both checked and unchecked exceptions.
+
+### Q105. What is the most important checked exception rule in overriding?
+
+**Answer:**
+
+An overriding method can declare the same or a narrower checked exception, or no checked exception, but cannot declare a broader checked exception.
+
+---
+
+# Final Interview Revision Checklist
+
+## Topic 1: throw vs throws
+- [ ] Difference between throw and throws
+- [ ] Multiple exceptions using throws
+- [ ] Checked and unchecked exception declarations
+
+## Topic 2: Exception Propagation
+- [ ] Exception propagation mechanism
+- [ ] Checked vs unchecked propagation
+- [ ] Propagation through constructors and methods
+
+## Topic 3: Custom Exceptions
+- [ ] Custom checked exception
+- [ ] Custom unchecked exception
+- [ ] Role of super(message)
+
+## Topic 4: Exception Chaining
+- [ ] Exception chaining
+- [ ] Exception wrapping
+- [ ] getCause() and initCause()
+
+## Topic 5: try-with-resources
+- [ ] Automatic resource closing
+- [ ] Multiple resources
+- [ ] Reverse closing order
+- [ ] Java 9 improvement
+
+## Topic 6: AutoCloseable vs Closeable
+- [ ] Package differences
+- [ ] close() method
+- [ ] Interface relationship
+
+## Topic 7: Suppressed Exceptions
+- [ ] Primary and suppressed exceptions
+- [ ] getSuppressed()
+- [ ] getCause() vs getSuppressed()
+
+## Topic 8: Stack Trace and Debugging
+- [ ] printStackTrace()
+- [ ] getMessage()
+- [ ] toString()
+- [ ] getStackTrace()
+- [ ] StackTraceElement
+
+## Topic 9: UncaughtExceptionHandler
+- [ ] Thread-level handler
+- [ ] Default handler
+- [ ] uncaughtException()
+- [ ] Handler priority
+
+## Topic 10: Overriding and Constructors
+- [ ] Checked exception restrictions
+- [ ] Narrower and broader exceptions
+- [ ] Constructor exception handling
+- [ ] Constructor overriding vs overloading
+
+---
+
+# Conclusion
+
+This document covers 105 interview questions from the 10 advanced topics of Java Exception Handling.
+
+These questions are designed to strengthen:
+
+- Java fundamentals
+- Advanced exception handling
+- Technical interview preparation
+- Debugging knowledge
+- Backend development concepts
