@@ -1,5 +1,3 @@
-# Day 3 – Java Collections Framework
-
 ## 1. Collection Framework Architecture
 
 The Java Collections Framework provides a set of interfaces and classes to store and manipulate groups of objects.
