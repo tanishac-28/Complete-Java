@@ -540,21 +540,3 @@ If tasks must be processed according to priority, PriorityQueue is suitable.
 If we need LIFO behavior for navigation history, a stack implemented using ArrayDeque can be useful.
 
 ---
-
-## Day 3 – Key Takeaways
-
-1. Collection is an interface, while Collections is a utility class.
-2. Map is separate from the Collection hierarchy.
-3. Iterable provides iterator().
-4. Iterator supports forward traversal.
-5. ListIterator supports forward and backward traversal.
-6. ArrayList uses a resizable array.
-7. ArrayList provides O(1) indexed access.
-8. ArrayList resizing has an O(n) individual cost.
-9. ArrayList end insertion is amortized O(1).
-10. LinkedList uses a doubly linked list.
-11. LinkedList indexed access is O(n).
-12. Vector is synchronized.
-13. Stack extends Vector.
-14. ArrayDeque is generally preferred over Stack.
-15. Select collections based on operations and performance requirements.
