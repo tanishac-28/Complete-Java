@@ -1,5 +1,3 @@
-# Day 3 – Java Collections Framework
-
 # 1. Collection Framework Architecture
 
 ## What is Java Collections Framework?

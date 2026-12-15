@@ -1,4 +1,3 @@
-# Java Collections Framework – Day 3
 ## Scenario-Based Interview Questions
 
 **Topics Covered:**

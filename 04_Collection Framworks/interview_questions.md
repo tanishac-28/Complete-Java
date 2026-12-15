@@ -1,5 +1,3 @@
-# Day 3 – Java Collections Framework Interview Questions
-
 ## Part 1: Collection Framework Basics
 
 ### 1. What is the Java Collections Framework?
