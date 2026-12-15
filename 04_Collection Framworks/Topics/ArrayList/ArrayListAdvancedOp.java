@@ -1,6 +1,5 @@
 package Topics.ArrayList;
 
-
 // Topic: ArrayList Advanced Operations
 
 // Question:
@@ -89,7 +88,7 @@ public class ArrayListAdvancedOp {
         System.out.println("Frequency of 10: "
                 + Collections.frequency(numbers, 10));
 
-                
+
         // 11. Minimum and Maximum
         System.out.println("Minimum: " + Collections.min(numbers));
         System.out.println("Maximum: " + Collections.max(numbers));
