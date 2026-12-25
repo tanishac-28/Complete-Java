@@ -1,6 +1,7 @@
 package Topics.FailFast_And_FailSafe_Iterators;
 
 // Topic: Fail-Fast vs Fail-Safe Iterators
+
 // Question: Demonstrate weakly consistent Iterator of ConcurrentHashMap.
 
 import java.util.Iterator;
