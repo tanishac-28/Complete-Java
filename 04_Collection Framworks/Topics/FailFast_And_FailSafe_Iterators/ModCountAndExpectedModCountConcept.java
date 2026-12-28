@@ -1,6 +1,7 @@
 package Topics.FailFast_And_FailSafe_Iterators;
 
 // Topic: Fail-Fast vs Fail-Safe Iterators
+
 // Question: Understand modCount and expectedModCount conceptually.
 
 import java.util.ArrayList;
